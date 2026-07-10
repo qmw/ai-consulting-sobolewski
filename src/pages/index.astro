@@ -1,0 +1,179 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const brand = "Piotr Sobolewski";
+const tagline = "AI Consulting";
+const nav = [
+  { href: "#o-mnie", label: "O mnie" },
+  { href: "#uslugi", label: "Usługi" },
+  { href: "#cennik", label: "Cennik" },
+  { href: "#opinie", label: "Opinie" },
+  { href: "#kontakt", label: "Kontakt" },
+];
+const uslugi = [
+  { nazwa: "Audyt i strategia AI", opis: "Analiza procesów w firmie pod kątem automatyzacji i wdrożenia AI oraz konkretny plan działania z priorytetami i szacowanym zwrotem z inwestycji.", cena: "od 1 500 zł" },
+  { nazwa: "Wdrożenia i automatyzacje", opis: "Budowa asystentów AI, integracja modeli językowych z Twoimi systemami oraz automatyzacja powtarzalnych zadań w zespole.", cena: "od 3 500 zł" },
+  { nazwa: "Szkolenia dla zespołów", opis: "Praktyczne warsztaty pokazujące, jak świadomie i bezpiecznie korzystać z narzędzi AI w codziennej pracy — bez żargonu, na konkretnych przykładach.", cena: "od 900 zł" },
+];
+const cennik = [
+  { pozycja: "Konsultacja wstępna (30 min, online)", cena: "bezpłatnie" },
+  { pozycja: "Audyt AI dla firmy", cena: "od 1 500 zł" },
+  { pozycja: "Wdrożenie automatyzacji / asystenta AI", cena: "od 3 500 zł" },
+  { pozycja: "Szkolenie zespołu (grupa do 10 osób)", cena: "od 900 zł" },
+  { pozycja: "Stałe wsparcie miesięczne", cena: "od 990 zł/mc" },
+];
+const opinie = [
+  { tekst: "Piotr w kilka tygodni pomógł nam wdrożyć asystenta AI do obsługi zgłoszeń klientów. Zespół oszczędza kilkanaście godzin tygodniowo.", autor: "Katarzyna M., dyrektor operacyjna" },
+  { tekst: "Rzetelny audyt bez zbędnego żargonu — dostaliśmy jasny plan, co i w jakiej kolejności wdrażać. Efekty widać już po pierwszym miesiącu.", autor: "Marcin W., właściciel firmy handlowej" },
+  { tekst: "Szkolenie z AI dla naszego zespołu było konkretne i praktyczne. Ludzie faktycznie zaczęli korzystać z narzędzi na co dzień.", autor: "Agnieszka R., HR Business Partner" },
+];
+---
+
+<Layout title={`${brand} — ${tagline}`} description="Konsultacje, wdrożenia i szkolenia z zakresu sztucznej inteligencji dla firm. Prowadzi Piotr Sobolewski.">
+  <!-- NAWIGACJA -->
+  <nav id="nav" class="fixed left-0 right-0 z-50 transition-all duration-300">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <a href="#top" class="font-display text-2xl tracking-wide">{brand}</a>
+      <div class="hidden items-center gap-8 md:flex">
+        {nav.map((n) => (
+          <a href={n.href} class="text-sm uppercase tracking-[0.18em] text-stone transition-colors hover:text-gold">{n.label}</a>
+        ))}
+      </div>
+      <button id="burger" class="md:hidden" aria-label="Menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden border-t border-line bg-ivory px-6 py-4 md:hidden">
+      {nav.map((n) => (
+        <a href={n.href} class="block py-2 text-sm uppercase tracking-[0.18em] text-stone">{n.label}</a>
+      ))}
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header id="top" class="flex min-h-svh flex-col items-center justify-center px-6 pt-24 text-center">
+    <p class="reveal mb-6 text-xs uppercase tracking-[0.35em] text-gold">{tagline} · Warszawa</p>
+    <h1 class="reveal max-w-3xl font-display text-5xl leading-tight md:text-7xl">
+      Sztuczna inteligencja,<br />która <em class="text-gold">realnie usprawnia</em> Twoją firmę
+    </h1>
+    <p class="reveal mx-auto mt-6 max-w-xl font-light text-stone">
+      Pomagam firmom i zespołom wdrażać AI tam, gdzie ma to sens — od audytu i strategii, przez automatyzacje
+      i własnych asystentów AI, po szkolenia dla pracowników.
+    </p>
+    <div class="reveal mt-10 flex flex-wrap items-center justify-center gap-4">
+      <a href="#kontakt" class="border border-ink px-8 py-3 text-sm uppercase tracking-[0.2em] transition-colors hover:border-gold hover:text-gold">Umów konsultację</a>
+      <a href="#uslugi" class="px-4 py-3 text-sm uppercase tracking-[0.2em] text-stone hover:text-ink">Poznaj ofertę ↓</a>
+    </div>
+  </header>
+
+  <!-- O MNIE -->
+  <section id="o-mnie" class="mx-auto grid max-w-6xl items-center gap-12 px-6 py-24 md:grid-cols-2">
+    <div class="reveal">
+      <div class="border border-line bg-cream p-3">
+        <img src={import.meta.env.BASE_URL + "img/u1.png"} alt="Piotr Sobolewski — konsultant AI" class="aspect-[4/3] w-full object-cover object-top" loading="lazy" />
+      </div>
+    </div>
+    <div class="reveal">
+      <p class="mb-3 text-xs uppercase tracking-[0.3em] text-gold">O mnie</p>
+      <h2 class="font-display text-4xl">Kilka słów o mnie</h2>
+      <p class="mt-5 font-light leading-relaxed text-stone">
+        Nazywam się Piotr Sobolewski. Od lat zajmuję się sztuczną inteligencją — od klasycznych modeli
+        uczenia maszynowego, po dzisiejsze duże modele językowe i asystentów AI wdrażanych w realnych firmach.
+      </p>
+      <p class="mt-4 font-light leading-relaxed text-stone">
+        Nie sprzedaję modnych haseł. Wchodzę w konkretny proces w Twojej firmie, znajduję miejsca,
+        gdzie AI faktycznie oszczędzi czas i pieniądze, i pomagam to wdrożyć — krok po kroku, bez chaosu.
+      </p>
+      <div class="mt-8 flex gap-10">
+        <div><p class="font-display text-4xl text-gold">8+</p><p class="text-xs uppercase tracking-[0.2em] text-stone">lat w AI</p></div>
+        <div><p class="font-display text-4xl text-gold">40+</p><p class="text-xs uppercase tracking-[0.2em] text-stone">projektów</p></div>
+        <div><p class="font-display text-4xl text-gold">5,0</p><p class="text-xs uppercase tracking-[0.2em] text-stone">ocena klientów</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USŁUGI -->
+  <section id="uslugi" class="border-y border-line bg-cream/60 px-6 py-24">
+    <div class="mx-auto max-w-6xl">
+      <p class="reveal mb-3 text-center text-xs uppercase tracking-[0.3em] text-gold">Usługi</p>
+      <h2 class="reveal text-center font-display text-4xl">Czym mogę Ci pomóc</h2>
+      <div class="mt-14 grid gap-px border border-line bg-line md:grid-cols-3">
+        {uslugi.map((u) => (
+          <article class="reveal bg-ivory p-9">
+            <h3 class="font-display text-2xl">{u.nazwa}</h3>
+            <p class="mt-3 text-sm font-light leading-relaxed text-stone">{u.opis}</p>
+            <p class="mt-6 text-xs uppercase tracking-[0.2em] text-gold">{u.cena}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CENNIK -->
+  <section id="cennik" class="mx-auto max-w-3xl px-6 py-24">
+    <p class="reveal mb-3 text-center text-xs uppercase tracking-[0.3em] text-gold">Cennik</p>
+    <h2 class="reveal text-center font-display text-4xl">Przejrzyste zasady</h2>
+    <div class="reveal mt-12">
+      {cennik.map((c) => (
+        <div class="flex items-baseline justify-between gap-4 border-b border-line py-4">
+          <span class="font-light">{c.pozycja}</span>
+          <span class="shrink-0 font-display text-xl text-gold">{c.cena}</span>
+        </div>
+      ))}
+    </div>
+    <p class="reveal mt-6 text-center text-sm font-light text-stone">Ceny orientacyjne — ostateczną wycenę przygotowuję po rozmowie o zakresie projektu.</p>
+  </section>
+
+  <!-- OPINIE -->
+  <section id="opinie" class="border-y border-line bg-cream/60 px-6 py-24">
+    <div class="mx-auto max-w-6xl">
+      <p class="reveal mb-3 text-center text-xs uppercase tracking-[0.3em] text-gold">Opinie</p>
+      <h2 class="reveal text-center font-display text-4xl">Co mówią klienci</h2>
+      <div class="mt-14 grid gap-10 md:grid-cols-3">
+        {opinie.map((o) => (
+          <figure class="reveal text-center">
+            <p class="font-display text-5xl leading-none text-gold">„</p>
+            <blockquote class="font-light italic leading-relaxed text-stone">{o.tekst}</blockquote>
+            <figcaption class="mt-4 text-xs uppercase tracking-[0.25em]">{o.autor}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- KONTAKT -->
+  <section id="kontakt" class="mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-2">
+    <div class="reveal">
+      <p class="mb-3 text-xs uppercase tracking-[0.3em] text-gold">Kontakt</p>
+      <h2 class="font-display text-4xl">Porozmawiajmy</h2>
+      <div class="mt-8 space-y-4 font-light text-stone">
+        <p>ul. Złota 44<br />00-120 Warszawa</p>
+        <p><a href="tel:+48601234567" class="hover:text-gold">+48 601 234 567</a><br /><a href="mailto:kontakt@aiconsulting-sobolewski.pl" class="hover:text-gold">kontakt@aiconsulting-sobolewski.pl</a></p>
+        <p>pon–pt 9:00–17:00<br />konsultacje online w każdym terminie po ustaleniu</p>
+      </div>
+    </div>
+    <form class="reveal space-y-4" action="mailto:kontakt@aiconsulting-sobolewski.pl" method="post" enctype="text/plain">
+      <input type="text" name="imie" placeholder="Imię i nazwisko" required class="w-full border border-line bg-ivory px-4 py-3 font-light outline-none transition-colors focus:border-gold" />
+      <input type="email" name="email" placeholder="Adres e-mail" required class="w-full border border-line bg-ivory px-4 py-3 font-light outline-none transition-colors focus:border-gold" />
+      <textarea name="wiadomosc" rows="5" placeholder="Wiadomość" required class="w-full border border-line bg-ivory px-4 py-3 font-light outline-none transition-colors focus:border-gold"></textarea>
+      <button type="submit" class="border border-ink px-8 py-3 text-sm uppercase tracking-[0.2em] transition-colors hover:border-gold hover:text-gold">Wyślij wiadomość</button>
+    </form>
+  </section>
+
+  <!-- STOPKA -->
+  <footer class="border-t border-line px-6 py-10 text-center">
+    <p class="font-display text-xl">{brand} · {tagline}</p>
+    <p class="mt-2 text-xs font-light uppercase tracking-[0.2em] text-stone">© 2026 · Wszystkie prawa zastrzeżone</p>
+    <p class="mt-4 text-xs font-light text-stone">
+      Strona wygenerowana przez <a href="https://100strona.pl" target="_blank" rel="noopener" class="text-gold hover:underline">100strona.pl</a> · operator 3P sp. z o.o.
+    </p>
+  </footer>
+</Layout>
+
+<style>
+  #nav.scrolled {
+    background: color-mix(in srgb, var(--color-ivory) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--color-line);
+  }
+</style>

@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-body: "Jost", system-ui, sans-serif;
+  --color-ivory: #faf8f4;
+  --color-cream: #f1ecdf;
+  --color-ink: #1c1a17;
+  --color-stone: #6f6a61;
+  --color-line: #e4ded2;
+  --color-gold: #a3803c;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: var(--color-ivory);
+  color: var(--color-ink);
+}
+::selection { background: var(--color-gold); color: #fff; }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* delikatna papierowa tekstura tła */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(var(--color-line) .5px, transparent .5px);
+  background-size: 26px 26px;
+}
+
+#promo-bar{position:fixed;top:0;left:0;right:0;z-index:60;height:2.25rem;display:flex;align-items:center;justify-content:center;gap:.4rem;background:#0d0d10;color:#f3f3f1;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;padding:0 1rem;text-align:center}
+#promo-bar strong{font-weight:700}
+#promo-bar:hover{background:#16161a}
+#nav{top:2.25rem}
